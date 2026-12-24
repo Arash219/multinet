@@ -1,25 +1,32 @@
 # MultiNet for Windows
 
-MultiNet helps you manage multiple internet connections, choose a connection for gaming, and diagnose Wi-Fi, Bluetooth and USB receiver issues.
+MultiNet helps you manage multiple internet connections, lock Windows traffic to a primary network with optional backup failover, and diagnose Wi-Fi, Bluetooth and USB receiver issues.
 
-**Release status** · Version 0.1.0 is in testing. No stable download is available yet. [Check releases](https://github.com/Arash219/multinet/releases).
+**Latest stable release** · **MultiNet 0.1.1** — [Download from Releases](https://github.com/Arash219/multinet/releases/latest)
 
-## Moving from 1.x
+## Quick Start
 
-Wait for the stable release. The new numbering starts at 0.1.0, so 1.x cannot detect this migration automatically.
+1. Download `MultiNet-Portable.zip` and `SHA256.txt` from the [Releases page](https://github.com/Arash219/multinet/releases/latest).
+2. Verify checksum in PowerShell: `Get-FileHash .\MultiNet-Portable.zip -Algorithm SHA256`.
+3. Exit any running instance from the system tray and extract the entire ZIP into a writable folder.
+4. Run `MultiNet.exe`. Use `Create-Desktop-Shortcut.bat` to create desktop and Start Menu shortcuts.
 
-1. Finish active downloads, exit MultiNet from the tray and keep your old folder as a backup.
-2. Download MultiNet-Portable.zip from the release page and extract it to a new writable folder.
-3. Run MultiNet.exe. Re-enter compatible preferences using the old data/config.json as a reference. Keep private settings local.
-4. Use Create-Desktop-Shortcut.bat to recreate shortcuts. Future stable updates are optional.
+## What's New in 0.1.1
+
+- **Network Lock (`service v5`):** Primary + optional backup (or strict no-backup blocking), fixed Wi-Fi → LAN failover, configurable failover delay (`0–120s`), and dual-route path diagram.
+- **Redesigned Tray Network Panel:** Frameless popup anchored safely inside the taskbar working area, RTL/LTR mirrored switches, offline repair workflow, and cleaner error messages.
+- **Wireless Peripheral Diagnostics:** Unified BLE mouse cards (`HID\{00001812-...}`), prominent Bluetooth RSSI quality banner (`dBm` + 4-bar meter), and on-demand 10-second mouse reception test with auto-stop monitoring.
+- **Dashboard & Settings:** Bounded panel widths for wide displays (`1920px`/`2560px`) while keeping mobile (`390px`) overflow-free, plus instant-save virtual/VPN adapter toggle and clearer Startup status.
 
 ## راهنمای فارسی
 
-نسخهٔ عمومی ۰.۱.۰ در حال آزمایش است. هنوز فایل پایدار منتشر نشده است.
+آخرین نسخهٔ پایدار: **MultiNet 0.1.1** — [دریافت از صفحهٔ انتشار](https://github.com/Arash219/multinet/releases/latest)
 
-پس از انتشار، کاربران نسخه‌های ۱ باید یک بار برنامه را دستی نصب کنند. ابتدا دانلودهای جاری را تمام کنید و از منوی کنار ساعت ویندوز از برنامه خارج شوید. پوشهٔ قبلی را به‌عنوان پشتیبان نگه دارید.
+۱. فایل‌های `MultiNet-Portable.zip` و `SHA256.txt` را از صفحهٔ انتشار دانلود کنید.
+۲. سلامت فایل را با دستور `Get-FileHash .\MultiNet-Portable.zip -Algorithm SHA256` بررسی کنید.
+۳. نسخهٔ قبلی را از منوی کنار ساعت ببندید، کل ZIP را در یک پوشهٔ قابل‌نوشتن استخراج کنید و `MultiNet.exe` را اجرا کنید.
+۴. برای ساخت میان‌بر دسکتاپ و منوی شروع از `Create-Desktop-Shortcut.bat` استفاده کنید.
 
-فایل ZIP را از [صفحهٔ انتشار](https://github.com/Arash219/multinet/releases) بگیرید، در پوشه‌ای تازه استخراج کنید و MultiNet.exe را اجرا کنید. تنظیمات سازگار را با مراجعه به فایل data/config.json قبلی دوباره وارد کنید. برای ساخت میان‌بر از Create-Desktop-Shortcut.bat استفاده کنید.
+---
 
-بررسی نسخه‌های بعدی هنگام شروع برنامه انجام می‌شود و نصب به انتخاب شماست. حضور گیرندهٔ USB به‌تنهایی فعال بودن وسیله را تأیید نمی‌کند.
-
+Created by [Arash Helaleh](https://github.com/Arash219) · MIT License
