@@ -2,7 +2,7 @@
 
 MultiNet helps you manage multiple internet connections, lock Windows traffic to a primary network with optional backup failover, and diagnose Wi-Fi, Bluetooth and USB receiver issues.
 
-**Latest stable release** · **MultiNet 0.1.2** — [Download from Releases](https://github.com/Arash219/multinet/releases/latest)
+**Latest stable release** · **MultiNet 0.1.3** — [Download from Releases](https://github.com/Arash219/multinet/releases/latest)
 
 ## Quick Start
 
@@ -17,19 +17,16 @@ MultiNet helps you manage multiple internet connections, lock Windows traffic to
 3. Exit any running instance from the system tray and extract the entire ZIP into a writable folder.
 4. Run `MultiNet.exe`. Use `Create-Desktop-Shortcut.bat` to create Desktop and Start Menu shortcuts.
 
-## What's New in 0.1.2
+## What's New in 0.1.3
 
-- **Windows Installer (`MultiNet-Setup.exe`) & Dual Storage:** First official x64 Inno Setup installer alongside the portable archive; installed mode stores data in `%LOCALAPPDATA%\MultiNet\data` and updates via `MultiNet-Setup.exe`.
-- **Native C# Launcher (`MultiNet.exe`):** Launches core, tray, and dashboard directly with `asInvoker`, `PerMonitorV2` DPI awareness, and proper PE metadata — zero `wscript.exe` dependency.
-- **Network Lock (`service v6`) & Adapter Stability:** Persistent GUID identity across `Disabled` states, `Enabling`/`Disabling` transition states, single-prompt UAC via the service, and Web Dashboard Wi-Fi enable/disable controls.
-- **Peripherals, System Health & Redacted Bug Reports:** Priority PnP scan with `CIM` fallback, normalized `{}` `ContainerId` merging, 5-type classification (`bluetooth_le`, `unknown_usb` with one-click overrides), new **System Health & Permissions** tab (19 non-admin checks), and one-click **Copy Report** / **Report Bug on GitHub** buttons with automatic PII scrubbing.
-- **Tray Repair Panel UX:** Explicit **Close** button on finished repair summaries plus automatic dismissal when closing the popup.
+- **Freeze-Resistant Self-Updater & Verified Restart:** Fixes getting stuck on "Restarting…" by using the absolute PowerShell path with spawn error handling, forcing keep-alive socket close on shutdown, writing `data\update.log` unconditionally, retrying locked files for 6 seconds (Defender scans), updating `browser-extension/` in-place when Chrome is open, verifying `/api/health` after relaunch with automatic fallback to signed `runtime\node.exe`, relaunching after rollbacks, and showing clear timeout guidance after 90 seconds.
+- Includes everything from `0.1.2`: Windows Installer (`MultiNet-Setup.exe`), dual storage (`%LOCALAPPDATA%\MultiNet\data`), native C# launcher (`MultiNet.exe`), Network Lock `service v6`, System Health & Permissions tab (19 checks), redacted GitHub bug reports, and dismissible tray repair summaries.
 
 > Note: Executables are not yet Authenticode-signed, so Windows SmartScreen may show a prompt on first launch. All release files are scanned cleanly with Windows Defender.
 
 ## راهنمای فارسی
 
-آخرین نسخهٔ پایدار: **MultiNet 0.1.2** — [دریافت از صفحهٔ انتشار](https://github.com/Arash219/multinet/releases/latest)
+آخرین نسخهٔ پایدار: **MultiNet 0.1.3** — [دریافت از صفحهٔ انتشار](https://github.com/Arash219/multinet/releases/latest)
 
 ### نصب با نصاب ویندوز (پیشنهادی)
 ۱. فایل‌های `MultiNet-Setup.exe` و `SHA256.txt` را از صفحهٔ انتشار دانلود کنید.
@@ -38,7 +35,7 @@ MultiNet helps you manage multiple internet connections, lock Windows traffic to
 
 ### استفاده از نسخهٔ پرتابل
 ۱. فایل‌های `MultiNet-Portable.zip` و `SHA256.txt` را دانلود و با `Get-FileHash .\MultiNet-Portable.zip -Algorithm SHA256` بررسی کنید.
-۲. نسخهٔ قبلی را از منوی کنار ساعت ببندید، کل ZIP را در یک پوشهٔ قابل‌نوشتن استخراج کنید و `MultiNet.exe` را اجرا کنید.
+۲. نسخهٔ قبلی را از منوی کنار ساعت ببندید (اگر `0.1.1` در حال آپدیت گیر کرده یک بار دستی خارج شوید)، کل ZIP را در یک پوشهٔ قابل‌نوشتن استخراج کنید و `MultiNet.exe` را اجرا کنید.
 ۳. برای ساخت میان‌بر دسکتاپ و منوی شروع از `Create-Desktop-Shortcut.bat` استفاده کنید.
 
 ---
